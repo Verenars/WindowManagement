@@ -1,0 +1,32 @@
+# Cargo output and local app bundles
+/target/
+/dist/
+*.app/
+*.dmg
+*.pkg
+*.dSYM/
+*.zip
+
+# Signing materials, credentials and local overrides
+*.p12
+*.pfx
+*.p8
+*.cer
+*.crt
+*.key
+*.pem
+*.keychain*
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+!.env.example
+.cargo/credentials*
+
+# Editor, Finder and diagnostic files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.log
