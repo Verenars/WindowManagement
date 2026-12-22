@@ -1,0 +1,17 @@
+name: Özellik önerisi · Feature request
+description: Pencerelerle çalışmayı kolaylaştıracak bir değişiklik önerin. Suggest something that makes working with windows easier.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Ne yapmak istiyorsunuz? · What do you want to do?
+      description: Bugün nasıl yaptığınızı ve nerede takıldığınızı anlatın. Describe how you do it today and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Uygulama nasıl davransın? · How should the application behave?
+      description: Varsa kısayolu, ekran düzenini ve benzer bir uygulamadaki karşılığını ekleyin. Add the shortcut, the display setup and a similar application if there is one.
+    validations:
+      required: true

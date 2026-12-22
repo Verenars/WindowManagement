@@ -1,0 +1,4 @@
+# The workspace denies `unwrap` and `expect`. Tests may still use them: a panic
+# fails the test and points at the exact line.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

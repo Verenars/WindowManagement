@@ -1,0 +1,57 @@
+[package]
+name = "window-tools"
+description = "Packaging, icon, benchmark and live test tools for Window Studio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "ws-fixture"
+path = "fixture.rs"
+bench = false
+
+[[bin]]
+name = "ws-icon"
+path = "icon.rs"
+bench = false
+
+[[bin]]
+name = "ws-live"
+path = "live/main.rs"
+bench = false
+
+[[bin]]
+name = "ws-package"
+path = "package.rs"
+bench = false
+
+[[bench]]
+name = "steps"
+path = "bench.rs"
+harness = false
+
+[[test]]
+name = "architecture"
+path = "tests/architecture.rs"
+
+[dependencies]
+window-core.workspace = true
+window-macos.workspace = true
+objc2.workspace = true
+objc2-app-kit = { workspace = true, features = [
+    "std", "NSApplication", "NSColor", "NSEvent", "NSGraphics", "NSResponder", "NSRunningApplication", "NSScreen",
+    "NSView", "NSWindow", "objc2-core-foundation",
+] }
+objc2-foundation = { workspace = true, features = [
+    "std", "NSArray", "NSDate", "NSEnumerator", "NSGeometry", "NSRunLoop", "NSString",
+] }
+dispatch2.workspace = true
+objc2-core-graphics = { workspace = true, features = [
+    "std", "libc", "CGError", "CGEvent", "CGEventSource", "CGEventTypes", "CGGeometry", "CGRemoteOperation",
+] }
+objc2-core-foundation = { workspace = true, features = ["std", "CFCGTypes"] }

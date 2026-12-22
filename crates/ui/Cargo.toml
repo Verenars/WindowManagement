@@ -1,0 +1,39 @@
+[package]
+name = "window-ui"
+description = "Menu, overlays, pickers and settings window of Window Studio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+path = "lib.rs"
+bench = false
+
+[dependencies]
+window-core.workspace = true
+window-macos.workspace = true
+block2.workspace = true
+dispatch2.workspace = true
+objc2.workspace = true
+objc2-foundation = { workspace = true, features = [
+    "std", "block2", "NSArray", "NSAttributedString", "NSBundle", "NSDate", "NSDictionary", "NSEnumerator", "NSGeometry",
+    "NSLocale", "NSNotification", "NSRunLoop", "NSString", "NSTimer", "NSURL",
+] }
+objc2-app-kit = { workspace = true, features = [
+    "std", "block2", "objc2-core-foundation", "NSAlert", "NSOpenPanel", "NSSavePanel", "NSAccessibility", "NSAccessibilityConstants", "NSAccessibilityProtocols",
+    "NSAnimation", "NSAnimationContext", "NSAppearance",
+    "NSApplication", "NSAttributedString", "NSBezierPath", "NSBox", "NSButton", "NSButtonCell", "NSCell", "NSClipView",
+    "NSColor", "NSControl", "NSCursor", "NSEvent", "NSFont", "NSFontDescriptor", "NSGlassEffectView", "NSGraphics", "NSGraphicsContext", "NSHapticFeedback",
+    "NSImage", "NSImageView", "NSMenu", "NSMenuItem", "NSPanel", "NSParagraphStyle", "NSPopUpButton", "NSResponder", "NSRunningApplication",
+    "NSScreen", "NSScroller", "NSScrollView", "NSSearchField", "NSSegmentedControl", "NSSlider", "NSSliderCell", "NSStatusBar", "NSStatusBarButton", "NSStatusItem", "NSStepper",
+    "NSStringDrawing", "NSSwitch", "NSText", "NSTextField", "NSTrackingArea", "NSView", "NSVisualEffectView", "NSWindow", "NSWorkspace",
+] }
+
+[dev-dependencies]
+# The gallery listens to notifications with a block.
+objc2-foundation = { workspace = true, features = ["NSOperation"] }

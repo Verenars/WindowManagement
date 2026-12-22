@@ -1,0 +1,15 @@
+[package]
+name = "window-core"
+description = "Pure window layout engine: regions, actions, snapping, tiling and settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+path = "lib.rs"
+bench = false

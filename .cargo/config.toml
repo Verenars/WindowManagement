@@ -1,0 +1,9 @@
+[env]
+MACOSX_DEPLOYMENT_TARGET = "26.0"
+
+[alias]
+studio = "run --locked -p window-studio --bin window-studio"
+lint-studio = "clippy --workspace --all-targets --locked -- -D warnings"
+pack-studio = "run --locked -p window-tools --bin ws-package --"
+icon-studio = "run --locked --release -p window-tools --bin ws-icon"
+live-studio = "run --locked -p window-tools --bin ws-live --"

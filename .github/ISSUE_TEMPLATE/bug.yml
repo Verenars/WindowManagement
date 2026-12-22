@@ -1,0 +1,51 @@
+name: Hata bildirimi · Bug report
+description: Tekrarlanabilen bir sorunu bildirin. Report a problem that can be repeated.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Türkçe veya İngilizce yazabilirsiniz. Buraya yazdıklarınızı ve eklediğiniz görselleri herkes görür; pencere başlıklarını ve kişisel bilgileri çıkarın. Güvenlik sorunları için [SECURITY.md](https://github.com/Verenars/WindowManagement/blob/main/SECURITY.md) dosyasındaki yolu izleyin.
+
+        You can write in Turkish or English. Everyone can read this report and see its pictures, so remove window titles and personal details. For security issues, follow [SECURITY.md](https://github.com/Verenars/WindowManagement/blob/main/SECURITY.md) instead.
+  - type: input
+    id: environment
+    attributes:
+      label: Ortam · Environment
+      description: macOS sürümü, işlemci ve Window Studio sürümü. macOS version, chip and Window Studio version.
+      placeholder: macOS 26, M2, Window Studio 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: displays
+    attributes:
+      label: Ekranlar · Displays
+      description: Sayısı, çözünürlüğü, dizilişi ve Dock’un yeri. How many, their resolution and arrangement, and where the Dock is.
+      placeholder: 2560×1440 + 1080×1920 (sağda, dikey · on the right, vertical), Dock altta · at the bottom
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Adımlar · Steps
+      description: Hangi kısayol, sürükleme veya komut? Tek bir uygulamada oluyorsa adını yazın. Which shortcut, drag or command? Name the application if it happens in only one.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Beklediğiniz ve olan · Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Sorun günlüğü · Problem log
+      description: Ayarlar → Hakkında → Sorun günlüğü bir dosya gösteriyorsa ilgili satırlar. The matching lines, if Settings → About → Problem log shows a file.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Gizlilik · Privacy
+      options:
+        - label: Açıklamadan ve eklerden kişisel bilgileri çıkardım. I removed personal details from the text and the attachments.
+          required: true

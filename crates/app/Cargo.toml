@@ -1,0 +1,31 @@
+[package]
+name = "window-studio"
+description = "Window Studio: a window manager for macOS"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "window-studio"
+path = "main.rs"
+bench = false
+
+[dependencies]
+window-core.workspace = true
+window-macos.workspace = true
+window-ui.workspace = true
+thiserror.workspace = true
+dispatch2.workspace = true
+objc2.workspace = true
+objc2-foundation = { workspace = true, features = [
+    "std", "NSArray", "NSDictionary", "NSDistributedNotificationCenter", "NSEnumerator", "NSNotification", "NSProcessInfo",
+    "NSString", "NSURL",
+] }
+objc2-app-kit = { workspace = true, features = [
+    "std", "libc", "NSAccessibility", "NSApplication", "NSResponder", "NSRunningApplication", "NSWorkspace",
+] }

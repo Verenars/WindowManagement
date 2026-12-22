@@ -1,0 +1,43 @@
+name: CI
+
+"on":
+  push:
+    # A release branch is checked before it becomes main.
+    branches: [main, "release-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS 26 · Apple Silicon
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --no-self-update
+      - run: cargo fmt --all --check
+      # The architecture tests inspect all target dependencies offline.
+      - run: cargo fetch --locked
+      - run: cargo lint-studio
+      - run: cargo test --workspace --all-targets --locked
+      - run: cargo doc --workspace --no-deps --locked
+      - name: Build and verify a local app without a certificate
+        run: |
+          cargo pack-studio
+          bundle="dist/adhoc/Window Studio.app"
+          codesign --verify --strict "$bundle"
+          codesign --display --verbose=4 "$bundle" 2>&1 | grep -Fx 'Signature=adhoc'
+          "$bundle/Contents/MacOS/window-studio" --version
